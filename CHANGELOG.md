@@ -1,3 +1,14 @@
+## [1.334.0](https://github.com/wmfs/tymly-core/compare/v1.333.0...v1.334.0) (2026-12-01)
+
+### Build system dependencies :hammer:
+
+* **deps:** update dependency @wmfs/statebox to v2 ([#807](https://github.com/wmfs/tymly-core/issues/807)) ([4b08ad0](https://github.com/wmfs/tymly-core/commit/4b08ad0a05fee64e96a38346ccc69069a4d17fad))
+
+### CICD Configuration Changes :construction_worker:
+
+* add tymly-ci commit check [sc-34622] ([#804](https://github.com/wmfs/tymly-core/issues/804)) ([9dec3c6](https://github.com/wmfs/tymly-core/commit/9dec3c6dd6e3c0eb3ba6170320321ff7ed69b59c))
+* use wmfs/tymly-ci@1 [sc-34622] ([#805](https://github.com/wmfs/tymly-core/issues/805)) ([0662235](https://github.com/wmfs/tymly-core/commit/0662235aa90d381b8b0439ac88cfc452b9e1dfb2))
+
 ## [1.333.0](https://github.com/wmfs/tymly-core/compare/v1.332.0...v1.333.0) (2026-11-18)
 
 ### Build system dependencies :hammer:
