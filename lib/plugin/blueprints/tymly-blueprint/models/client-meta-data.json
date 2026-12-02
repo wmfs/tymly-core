@@ -6,6 +6,22 @@
     "platform": {
       "type": "object",
       "description": "client meta data"
+    },
+    "runningBuild": {
+      "type": "string",
+      "description": "ID of the frontend build the client is running"
+    },
+    "deployedBuild": {
+      "type": "string",
+      "description": "ID of the frontend build currently deployed, as seen by the client"
+    },
+    "isStale": {
+      "type": "boolean",
+      "description": "True when the client is running an older build than the one deployed"
+    },
+    "userAgent": {
+      "type": "string",
+      "description": "The client's browser user agent"
     }
   }
 }
