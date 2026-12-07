@@ -1,5 +1,37 @@
 {
   "type": "object",
-  "properties": {},
+  "description": "Optional settings, read from config.logger. Environment variables (LOGGER, LOGGER_STDOUT, LOGGER_OUTPUT_DIR_PATH) take precedence.",
+  "properties": {
+    "level": {
+      "type": "string",
+      "description": "trace, debug, info, warn, error, fatal, ON (info), * (trace) or off"
+    },
+    "stdout": {
+      "type": "string",
+      "enum": ["pretty", "json", "off"],
+      "description": "Console output. Defaults to pretty in development or a terminal, otherwise JSON lines"
+    },
+    "redact": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Extra keys whose values are replaced with [REDACTED], on top of the built-in secret keys"
+    },
+    "maxMessageLength": {
+      "type": "integer",
+      "description": "Messages longer than this are truncated (default 8192)"
+    },
+    "base": {
+      "type": "object",
+      "description": "Fields added to every log line instead of pid/hostname, e.g. { \"app\": \"tymly\", \"env\": \"prod\" }"
+    },
+    "outputDir": {
+      "type": "string",
+      "description": "tymly-pino-logger-plugin only: directory to write log files into"
+    },
+    "transports": {
+      "type": "array",
+      "description": "tymly-pino-logger-plugin only: extra pino transports"
+    }
+  },
   "required": []
 }
