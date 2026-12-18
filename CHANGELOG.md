@@ -1,3 +1,11 @@
+## [1.335.0](https://github.com/wmfs/tymly-core/compare/v1.334.0...v1.335.0) (2026-12-18)
+
+### Build system dependencies :hammer:
+
+* **deps-dev:** update dependency cz-conventional-changelog to v6 ([#812](https://github.com/wmfs/tymly-core/issues/812)) ([0f1010a](https://github.com/wmfs/tymly-core/commit/0f1010a80434a3f4cd4042fb5471510e2439a2a9))
+* **deps-dev:** update dependency semantic-release to v26 ([#813](https://github.com/wmfs/tymly-core/issues/813)) ([0afea15](https://github.com/wmfs/tymly-core/commit/0afea1593e4c285277ae3974b56498c349108c27))
+* **deps:** update dependency glob to v14.0.9 ([#809](https://github.com/wmfs/tymly-core/issues/809)) ([e1fe558](https://github.com/wmfs/tymly-core/commit/e1fe5588e1578344a13b5c3b7d59e4ccb32d2236))
+
 ## [1.334.0](https://github.com/wmfs/tymly-core/compare/v1.333.0...v1.334.0) (2026-12-01)
 
 ### Build system dependencies :hammer:
