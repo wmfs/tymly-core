@@ -1,3 +1,9 @@
+## [1.336.0](https://github.com/wmfs/tymly-core/compare/v1.335.0...v1.336.0) (2026-12-18)
+
+### Build system dependencies :hammer:
+
+* **deps:** update dependency fast-json-patch to v3.1.3 ([#806](https://github.com/wmfs/tymly-core/issues/806)) ([c210087](https://github.com/wmfs/tymly-core/commit/c210087cc9924c01e1654e191ad78fd34620b627))
+
 ## [1.335.0](https://github.com/wmfs/tymly-core/compare/v1.334.0...v1.335.0) (2026-12-18)
 
 ### Build system dependencies :hammer:
