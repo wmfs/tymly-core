@@ -1,3 +1,14 @@
+## [1.337.0](https://github.com/wmfs/tymly-core/compare/v1.336.0...v1.337.0) (2026-12-18)
+
+### Tests :alembic:
+
+* wait for async log writes in logger spec ([#814](https://github.com/wmfs/tymly-core/issues/814)) ([6460fba](https://github.com/wmfs/tymly-core/commit/6460fbaf0e8b927675cf8b1a2ac525e3faac2056))
+
+### Build system dependencies :hammer:
+
+* **deps:** update dependency lru-cache to v11.6.0 ([#810](https://github.com/wmfs/tymly-core/issues/810)) ([d8d2e92](https://github.com/wmfs/tymly-core/commit/d8d2e92a4ddd9d35c305065fd34620adaac0cc8e))
+* **deps:** update dependency upath to v3 ([#799](https://github.com/wmfs/tymly-core/issues/799)) ([3f81d85](https://github.com/wmfs/tymly-core/commit/3f81d851d06282cf0d3199af314dfc9efad3f4a0))
+
 ## [1.336.0](https://github.com/wmfs/tymly-core/compare/v1.335.0...v1.336.0) (2026-12-18)
 
 ### Build system dependencies :hammer:
