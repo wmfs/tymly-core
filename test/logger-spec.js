@@ -15,6 +15,17 @@ function readLogFile (filepath) {
     .map(JSON.parse)
 }
 
+// pino writes to the log file asynchronously, so wait for the expected lines to land
+async function waitForLogs (filepath, expectedLength, timeout = 2000) {
+  const start = Date.now()
+  let logs = readLogFile(filepath)
+  while (logs.length < expectedLength && Date.now() - start < timeout) {
+    await new Promise(resolve => setTimeout(resolve, 50))
+    logs = readLogFile(filepath)
+  }
+  return logs
+}
+
 function expectAllLevels (logs) {
   logs.shift()
   const levels = logs.map(l => l.level)
@@ -61,10 +72,12 @@ function expectAllLevels (logs) {
 }
 
 function expectSomeLevels (logs, expectedLevels) {
-  logs.shift()
-  const levels = logs.map(l => l.level)
+  // ignore the boot message, which is only logged at info level or below
+  const levels = logs
+    .filter(l => l.msg !== 'Logger initialised')
+    .map(l => l.level)
 
-  for (const [key, value] of Object.keys(LEVEL_MAP)) {
+  for (const [key, value] of Object.entries(LEVEL_MAP)) {
     if (expectedLevels.includes(key)) {
       expect(levels.includes(value)).to.eql(true)
     } else {
@@ -144,9 +157,9 @@ describe('Logger tests', function () {
       expect(fs.existsSync(filepath)).to.eql(true)
     })
 
-    it('check output file contents', () => {
+    it('check output file contents', async () => {
       const filepath = bootedServices.logger.loggerOutputFilePath
-      const logs = readLogFile(filepath)
+      const logs = await waitForLogs(filepath, 7)
       expect(logs.length).to.eql(7)
       expectAllLevels(logs)
     })
@@ -175,9 +188,9 @@ describe('Logger tests', function () {
       expect(fs.existsSync(filepath)).to.eql(true)
     })
 
-    it('check output file contents', () => {
+    it('check output file contents', async () => {
       const filepath = bootedServices.logger.loggerOutputFilePath
-      const logs = readLogFile(filepath)
+      const logs = await waitForLogs(filepath, 5)
       expect(logs.length).to.eql(5)
       expectSomeLevels(logs, ['info', 'warn', 'error', 'fatal'])
     })
@@ -206,9 +219,9 @@ describe('Logger tests', function () {
       expect(fs.existsSync(filepath)).to.eql(true)
     })
 
-    it('check output file contents', () => {
+    it('check output file contents', async () => {
       const filepath = bootedServices.logger.loggerOutputFilePath
-      const logs = readLogFile(filepath)
+      const logs = await waitForLogs(filepath, 2)
       expect(logs.length).to.eql(2)
       expectSomeLevels(logs, ['error', 'fatal'])
     })
@@ -237,9 +250,9 @@ describe('Logger tests', function () {
       expect(fs.existsSync(filepath)).to.eql(true)
     })
 
-    it('check output file contents', () => {
+    it('check output file contents', async () => {
       const filepath = bootedServices.logger.loggerOutputFilePath
-      const logs = readLogFile(filepath)
+      const logs = await waitForLogs(filepath, 7)
       expect(logs.length).to.eql(7)
       expectAllLevels(logs)
     })
